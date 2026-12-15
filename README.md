@@ -15,7 +15,7 @@ the alerting you already have, so someone has to copy alerts into incidents by h
 
 - Small teams, side projects and homelabs that want a public status page without paying for one.
 - Anyone already running Prometheus + Alertmanager (for example with
-  hostpulse, a Go host monitor that exports Prometheus metrics) who wants
+  [hostpulse](https://github.com/nadarallen/hostpulse), a Go host monitor that exports Prometheus metrics) who wants
   alerts to open and resolve public incidents automatically.
 
 ## Planned features
