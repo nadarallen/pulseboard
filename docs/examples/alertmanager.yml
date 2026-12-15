@@ -1,0 +1,36 @@
+# Example Alertmanager configuration that forwards alerts to pulseboard.
+# Pairs with hostpulse (or any Prometheus setup): add a `pulseboard_component`
+# label to alert rules whose value is a pulseboard component slug.
+route:
+  receiver: pulseboard
+  group_by: ["alertname", "pulseboard_component"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: pulseboard
+    webhook_configs:
+      - url: https://status.example.com/api/v1/ingest/alertmanager
+        send_resolved: true
+        max_alerts: 50
+        http_config:
+          authorization:
+            type: Bearer
+            # File containing the value of INGEST_TOKEN. Never inline the token.
+            credentials_file: /etc/alertmanager/pulseboard_token
+
+# Example Prometheus alert rule (rules file):
+#
+# groups:
+#   - name: hostpulse
+#     rules:
+#       - alert: HostDown
+#         expr: up{job="hostpulse"} == 0
+#         for: 2m
+#         labels:
+#           severity: critical
+#           pulseboard_component: api-server
+#         annotations:
+#           summary: "API host is unreachable"
+#           description: "hostpulse on {{ $labels.instance }} has not been scraped for 2 minutes."

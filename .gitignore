@@ -1,0 +1,40 @@
+# Local agent tooling (not part of the project)
+CLAUDE.md
+t3.json
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js / build output
+.next/
+out/
+build/
+dist/
+next-env.d.ts
+*.tsbuildinfo
+
+# Testing
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Environment (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Deploy tooling
+.vercel/
+
+# Logs and OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
